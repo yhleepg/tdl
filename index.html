@@ -333,13 +333,6 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .nkl{display:block;margin:16px 0 6px;font-size:14px;font-weight:700;color:var(--sub)}
 .nkc .in{height:54px;margin-bottom:10px;text-align:center;font-size:21px;font-weight:700}
 .nkc .btn{width:100%}
-/* 관리자: 걸린 시간 고르기 */
-.tpc{width:min(540px,100%)}
-.tpc .mut{margin:8px 48px 0 0}
-.tpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin-top:10px}
-.tpg button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:left;cursor:pointer}
-.tpg b{font-size:19px;font-variant-numeric:tabular-nums}
-.tpg small{font-size:11.5px;color:var(--sub)}
 
 /* ---------- 부모 설정 ---------- */
 .setc{width:min(1000px,100%);height:100%}
@@ -446,31 +439,14 @@ select.in{cursor:pointer}
 #apvOk{background:var(--gold);color:#2a1c00}
 #apRedoBox{margin-top:8px}
 #apRedoBox .btn{width:100%}
-/* 관리자 모드 도구 막대 */
-#tbar{flex:none;position:relative;display:flex;align-items:center;gap:6px;margin:0 calc(-1 * max(14px,env(safe-area-inset-right))) 0 -16px;padding:8px max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 16px;border-top:1px dashed var(--k8a6a22);background:var(--kb16140c)}
-#tbD{flex:1;min-width:0;text-align:right;font-size:12.5px;line-height:1.2;color:var(--ktd9c48a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tbD b{display:block;font-size:14px;color:var(--ktffd27a);overflow:hidden;text-overflow:ellipsis}
-#tbar>button{flex:none;height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--k5a4516);background:var(--kb241d0c);color:var(--ktffe2a0);font-size:13px;font-weight:700;cursor:pointer}
-#tbar>button:disabled{opacity:.4;cursor:default}
-#tbar>button.tbm{height:44px;padding:0 11px;font-size:14px;font-weight:800}
-#tbar>#tbL{background:var(--kb1e4a35);border-color:var(--k2f7a52);color:var(--ktd9f7e4)}
-#tbar>#tbQ{background:var(--kb2e2511);border-color:var(--k9a7426);color:var(--ktffe2a0)}
-#tbar>#tbN{background:var(--gold);border-color:var(--gold);color:#2a1c00}
-#tbar>button.tbm.done{opacity:.42}
-#tbM{width:38px;padding:0!important;font-size:18px!important}
-@media (max-width:430px){#tbar>button.tbm{padding:0 9px;font-size:13px}#tbD{font-size:11px}#tbD b{font-size:12px}}
-@media (orientation:landscape) and (max-width:900px){#tbD{visibility:hidden}}
-#tbMenu{position:absolute;right:10px;bottom:calc(100% + 6px);z-index:25;display:grid;gap:6px;width:min(300px,calc(100vw - 24px));max-height:calc(100dvh - 120px);overflow:auto;padding:10px;border-radius:12px;background:var(--kb1b1a12);border:1px solid var(--k5a4516);box-shadow:0 10px 30px var(--k000000-55)}
-#tbMenu button{width:100%;min-height:42px;padding:0 12px;border-radius:9px;border:1px solid var(--k3d3418);background:var(--kb241d0c);color:var(--ktffe2a0);font-size:14px;font-weight:700;text-align:left;cursor:pointer}
-#tbMenu #tbRs{display:flex;align-items:center;justify-content:space-between;gap:8px}#tbMenu #tbRs small{flex:none;font-size:12px;font-weight:600;color:var(--ktd9c48a)}
-#tbMenu #tbOff{background:var(--kb2a1a12);border-color:var(--k6b3a22);color:var(--ktffc9a8)}
-#tbMenu b{color:var(--ktffffff)}
-#tbMenu .tbr{display:flex;align-items:center;gap:6px}
-#tbMenu .tbr span{flex:none;width:3.3em;font-size:13px;color:var(--ktd9c48a);font-weight:700}
-#tbMenu .tbr button{flex:1;padding:0 4px;text-align:center}
-#tbMenu .tbr b{flex:none;min-width:3em;text-align:center}
-#tbMenu .tbh{margin:0 2px 2px;font-size:13px;font-weight:700;line-height:1.35;color:var(--ktffd27a)}
-/* 관리자: 점수 · AI 설정 */
+/* AI 미리 보기 막대: 부모 설정에서 켜면 도전 화면만 몇 분 뒤로 보여 준다 */
+#pvbar{flex:none;position:relative;display:flex;align-items:center;gap:6px;margin:0 calc(-1 * max(14px,env(safe-area-inset-right))) 0 -16px;padding:8px max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) 16px;border-top:1px dashed var(--k8a6a22);background:var(--kb16140c)}
+#pvD{flex:1;min-width:0;font-size:12.5px;line-height:1.2;color:var(--ktd9c48a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pvD b{display:block;font-size:14px;color:var(--ktffd27a);overflow:hidden;text-overflow:ellipsis}
+#pvbar>button{flex:none;height:44px;padding:0 11px;border-radius:9px;border:1px solid var(--k5a4516);background:var(--kb241d0c);color:var(--ktffe2a0);font-size:14px;font-weight:800;cursor:pointer}
+#pvbar>#pvX{background:var(--gold);border-color:var(--gold);color:#2a1c00}
+@media (max-width:430px){#pvbar>button{padding:0 9px;font-size:13px}#pvD{font-size:11px}#pvD b{font-size:12px}}
+body.pv #nx{opacity:.45}
 /* 알림 */
 #toast{position:fixed;left:calc((100vw - clamp(320px,46vw,620px)) / 2);top:calc(max(14px,env(safe-area-inset-top)) + 58px);z-index:50;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
 #toast div{padding:9px 14px;border-radius:12px;background:var(--kb0a1418-95);border:1px solid var(--line);font-size:14px;box-shadow:0 8px 24px var(--k000000-4);animation:tin .25s ease-out;transition:opacity .3s;word-break:keep-all;text-align:center}
@@ -518,19 +494,11 @@ select.in{cursor:pointer}
     <ol class="flow" id="flow"></ol>
     <p class="note" id="sNote" hidden>예시 할 일이에요. 오른쪽 위 설정에서 우리 집 할 일로 바꿔 주세요.</p>
   </div>
-  <div id="tbar" aria-label="관리자 모드 도구" hidden>
-    <button id="tbL" class="tbm" title="걸린 시간을 골라 오늘 할 일을 모두 끝낸 것으로">할 일 완료</button>
-    <button id="tbQ" class="tbm" title="오늘 할 일 · 스스로 · 부모님 승인까지 자동으로">모두 완료</button>
-    <button id="tbN" class="tbm" title="다음 날 시작 시각으로 넘기기">다음 ▶</button>
-    <span id="tbD"></span>
-    <button id="tbM" aria-label="관리자 도구 더 보기" aria-expanded="false">⋯</button>
-    <div id="tbMenu" hidden>
-      <p class="tbh" id="tbH"></p>
-      <div class="tbr"><span>시계</span><button id="tbC0">시작 시각</button><button id="tbC10">+10분</button><button id="tbC30">+30분</button></div>
-      <button id="tbRs"><span>오늘만 지금부터 다시 시작</span><small id="tbRsV"></small></button>
-      <div class="tbr"><span>빠르게</span><button id="tb7">7일</button><button id="tb30">30일</button></div>
-      <button id="tbOff">관리자 모드 끄기 (아이 기록으로)</button>
-    </div>
+  <div id="pvbar" aria-label="AI 미리 보기" hidden>
+    <span id="pvD"></span>
+    <button id="pv10">+10분</button>
+    <button id="pv30">+30분</button>
+    <button id="pvX">지금으로</button>
   </div>
 </section>
 </div>
@@ -565,14 +533,6 @@ select.in{cursor:pointer}
     <div id="resL"></div>
     <p class="resm" id="resM" hidden></p>
     <button class="btn" id="resOk">확인</button>
-  </div>
-</div>
-<div id="tpk" class="ov" hidden>
-  <div class="card tpc" role="dialog" aria-labelledby="tpT">
-    <button class="ib xb" data-close="tpk" aria-label="닫기"><svg class="i"><use href="#i-x"/></svg></button>
-    <h2 id="tpT">할 일 완료 · 걸린 시간</h2>
-    <p class="mut" id="tpS"></p>
-    <div class="tpg" id="tpG"></div>
   </div>
 </div>
 <div id="set" class="ov" hidden>
@@ -620,12 +580,12 @@ select.in{cursor:pointer}
         <section class="eside">
           <h3>부모님 승인<small>최근 7일</small></h3>
           <ul class="sfl" id="apList"></ul>
-          <button class="btn ghost" id="eReset">오늘 체크와 승인 지우기</button>
+          <button class="btn ghost" id="eReset">오늘 체크 및 승인 지우기</button>
           <h3>닉네임<small>랭킹에 보이는 아이 이름</small></h3>
           <div class="nkrow"><input class="in" id="nkEd" maxlength="10" aria-label="닉네임"><button class="btn ghost" id="nkSave">저장</button></div>
           <h3>시작 시각<small>요일마다 · 이 시각부터 걸린 시간을 재요</small></h3>
           <div class="stg" id="stGrid"></div>
-          <div class="rst"><button class="btn ghost" id="stRs">오늘만 지금부터 다시 시작</button><button class="lnk" id="stRsU" hidden>원래대로</button></div>
+          <div class="rst"><button class="btn ghost" id="stRs">오늘 모두 재시작</button></div>
           <p class="note" id="stRsN"></p>
           <h3>점수 · AI<small>걸린 시간 점수와 AI 모델 실력</small></h3>
           <div class="tsel"><label>만점 시간<select class="in" id="tcF"></select></label><label>0점 시간<select class="in" id="tcZ"></select></label><label>평소 걸리는 시간<select class="in" id="tcU"></select></label></div>
@@ -644,13 +604,12 @@ select.in{cursor:pointer}
           <button class="btn ghost" id="bkLoad">붙여 넣은 코드로 되돌리기</button>
           <h3>비밀번호</h3>
           <button class="btn ghost" id="pinNew">비밀번호 바꾸기</button>
-          <h3>관리자 모드<small>날짜와 시각을 옮겨 가며 미리 시험</small></h3>
-          <p class="note" id="admInfo"></p>
-          <button class="btn ghost" id="admOff" hidden>관리자 모드 끄기 (아이 기록으로 돌아가기)</button>
-          <button class="btn ghost" id="admNew">오늘부터 새로 시험</button>
-          <button class="btn ghost" id="admResume" hidden>지난 시험 이어서 하기</button>
-          <p class="note" id="recNote">기록 완전 초기화: 체크 · 승인 · 점수 · 연속 기록 · 휴가를 모두 지우고 누른 날부터 새로 시작해요. 할 일 · 시작 시각 · 닉네임 · 비밀번호는 그대로예요.</p>
-          <button class="btn ghost" id="recReset">기록 완전 초기화</button>
+          <h3>AI 미리 보기<small>AI 모델이 잘 움직이는지 확인</small></h3>
+          <p class="note">누르면 설정을 닫고 지금보다 10분 · 30분 뒤의 도전 화면을 보여 줘요. 미리 보는 동안에는 체크할 수 없고 아무것도 저장되지 않아요. '지금으로'를 누르거나 3분이 지나면 지금으로 돌아와요.</p>
+          <div class="row2"><button class="btn ghost" id="pvS10">+10분 미리 보기</button><button class="btn ghost" id="pvS30">+30분 미리 보기</button></div>
+          <h3>초기화</h3>
+          <p class="note" id="recNote">앱 기록 전체 초기화: 체크 · 승인 · 점수 · 연속 기록 · 휴가를 모두 지우고 누른 날부터 새로 시작해요. 할 일 · 시작 시각 · 닉네임 · 비밀번호는 그대로예요.</p>
+          <button class="btn ghost" id="recReset">앱 기록 전체 초기화</button>
         </section>
       </div>
     </div>
@@ -661,23 +620,11 @@ select.in{cursor:pointer}
 <script>
 'use strict';
 {
-/* ---------- 관리자 모드 시계: 켜져 있을 때만 앱이 보는 날짜와 시각을 시험 날짜로 옮긴다 ---------- */
-const ADM_KEY = 'oneul-imu-admin', ADM_DATA = 'oneul-imu-admin-v1', RDate = Date;
-let ADM = null, tOff = 0;
-try { const a = JSON.parse(localStorage.getItem(ADM_KEY) || 'null'); if (a && a.on && /^\d{4}-\d\d-\d\d$/.test(a.date) && /^\d{4}-\d\d-\d\d$/.test(a.start)) ADM = a; } catch (e) {}
-const midOf = k => { const a = k.split('-').map(Number); return new RDate(a[0], a[1] - 1, a[2]).getTime(); };
-/* tod(분)가 있으면 그 시각부터 시계가 흐르고, 없으면 지금 시각 그대로 날짜만 옮긴다 */
-function admCalc(){
-  if (!ADM) { tOff = 0; return; }
-  if (typeof ADM.tod === 'number' && typeof ADM.todAt === 'number') tOff = midOf(ADM.date) + ADM.tod * 60000 - ADM.todAt;
-  else { const n = new RDate(); tOff = midOf(ADM.date) - new RDate(n.getFullYear(), n.getMonth(), n.getDate()).getTime(); }
-}
-/* 시험 시계는 앱이 열려 있는 동안만 흐른다. 다시 열면 닫혀 있던 시간은 빼고 이어 간다 */
-if (ADM && typeof ADM.tod === 'number' && typeof ADM.todAt === 'number') { ADM.tod = Math.min(1439, ADM.tod + Math.min(2, Math.max(0, (RDate.now() - ADM.todAt) / 60000))); ADM.todAt = RDate.now(); }
+/* ---------- 미리 보기 시계: AI 미리 보기 중에만 앱이 보는 시각을 tOff만큼 뒤로 옮긴다 (저장은 하지 않음) ---------- */
+const RDate = Date;
+let tOff = 0;
 const FDate = function(...a){ if (!(this instanceof FDate)) return new RDate(RDate.now() + tOff).toString(); return a.length ? new RDate(...a) : new RDate(RDate.now() + tOff); };
 FDate.prototype = RDate.prototype; FDate.now = () => RDate.now() + tOff; FDate.parse = RDate.parse; FDate.UTC = RDate.UTC;
-function admClock(){ admCalc(); window.Date = ADM ? FDate : RDate; }
-admClock();
 
 /* ---------- 기본 도구 ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -763,9 +710,11 @@ const DMOD = {'mon+': d => d === 1 ? 1.12 : 1, 'fri-': d => d === 5 ? .9 : 1, 'w
 
 /* ---------- 저장 ---------- */
 const KID_KEY = 'oneul-imu-v1', CFG_KEY = 'oneul-imu-cfg-v1';
-let KEY = ADM ? ADM_DATA : KID_KEY;
+const KEY = KID_KEY;
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+/* 예전 관리자 모드(시험) 기록은 더 쓰지 않으니 지운다 */
+try { localStorage.removeItem('oneul-imu-admin'); localStorage.removeItem('oneul-imu-admin-v1'); } catch (e) {}
 function fresh(){
   return {v: 1, start: todayKey(), tasks: SAMPLE.map(t => ({...t, cat: SAMPLE_CAT[t.id] || '', days: t.days.slice()})), cats: DEF_CATS.map(c => ({...c})), sample: true, log: {}, sound: true, pin: null,
     self: {}, apv: {}, nick: '', startT: DEF_START.slice(), ai: {hist: {}}, vac: [], seenW: '', seenM: '', days: {}};
@@ -780,7 +729,7 @@ function load(){
   } catch (e) {}
   return false;
 }
-function save(){ lsSet(KEY, JSON.stringify(S)); }
+function save(){ if (!tOff) lsSet(KEY, JSON.stringify(S)); }
 /* 예전 기록(게임판)도 그대로 읽는다: 할 일 · 분류 · 체크 · 스스로 한 날 · 비밀번호는 이어 쓰고, 게임 기록은 쓰지 않는다 */
 function migrate(){
   if (!Array.isArray(S.cats)) S.cats = DEF_CATS.map(c => ({...c}));
@@ -811,7 +760,7 @@ function migrate(){
   if (!S.days || typeof S.days !== 'object' || Array.isArray(S.days)) S.days = {};
   for (const [k, d] of Object.entries(S.days)) if (!/^\d{4}-\d\d-\d\d$/.test(k) || !d || !Array.isArray(d.t) || ![d.st, d.f, d.z, d.u, d.ld].every(Number.isFinite)) delete S.days[k];
 }
-/* 점수 · AI 설정: 아이 기록과 관리자 모드가 함께 쓴다 (부모 설정에서 바꾼다). 지난 날은 그날 고정해 둔 값으로 계산한다 */
+/* 점수 · AI 설정: 부모 설정에서 바꾼다. 지난 날은 그날 고정해 둔 값으로 계산한다 */
 function normCfg(c){
   c.full = clamp(Math.round(+c.full), 10, 400); if (!isFinite(c.full)) c.full = DEF_CFG.full;
   c.zero = clamp(Math.round(+c.zero), c.full + 10, 600); if (!isFinite(c.zero)) c.zero = Math.max(DEF_CFG.zero, c.full + 10);
@@ -1225,7 +1174,7 @@ function weekHtml(t){
 }
 function renderRace(b){
   const t = todayKey(), now = Date.now(), st = startTs(t), close = st + TZ() * 60000;
-  setTx('#rKick', `오늘의 도전 · ${dLabel(t)}`);
+  setTx('#rKick', tOff ? `미리 보기 · ${tsClock(now)} (${durTx(Math.round(tOff / 60000))} 뒤)` : `오늘의 도전 · ${dLabel(t)}`);
   setTx('#cStreakN', String(curStreak()));
   const wk = weekHtml(t); if (wk !== lastWk) { lastWk = wk; $('#wk').innerHTML = wk; }
   $('#race').classList.toggle('rest', !b);
@@ -1273,31 +1222,20 @@ function updateClock(){
 function raceTick(){
   if (busy) return;
   const t = todayKey();
+  if (tOff && t !== curDay) { pvEnd(); return; }
   if (t !== curDay) { checkDay(); return; }
   renderRace(dayBoard(t));
 }
-function renderAll(){ dayTitle(); renderList(); renderStatus(); raceSig = ''; raceTick(); admBar(); }
-/* 오늘만 지금부터 다시 시작: 오늘 시작 시각만 지금으로 바꾼다. AI 모델도 지금부터 다시 달린다. 다른 날은 요일별 시작 시각 그대로 */
-function restartWhy(t){
-  const kd = kidDay(t);
-  if (kd.rest) return '오늘은 할 일이 없는 날이에요';
-  if (S.apv[t]) return '오늘은 이미 승인했어요';
-  if (kd.allT) return "'시간 잼' 할 일을 이미 다 끝냈어요";
-  return '';
-}
+function renderAll(){ dayTitle(); renderList(); renderStatus(); raceSig = ''; raceTick(); pvBar(); }
+/* 오늘 모두 재시작: 오늘 체크 · 승인 · 스스로 신청을 지우고 오늘 시작 시각을 지금으로 바꾼다. AI 모델도 지금부터 다시 달린다. 다른 날은 요일별 시작 시각 그대로 */
+function restartWhy(t){ return kidDay(t).rest ? '오늘은 할 일이 없는 날이에요' : ''; }
 function restartToday(){
   const t = todayKey(), why = restartWhy(t);
   if (why) { toast(why); return false; }
   const d = new Date(), m = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+  delete S.log[t]; delete S.apv[t]; delete S.self[t];
   S.stOv[t] = Math.round(m * 60) / 60; save(); tickSeen = null; renderAll();
-  toast(`오늘은 ${hhmm(Math.floor(m))}부터 다시 시작해요`);
-  return true;
-}
-function restartUndo(){
-  const t = todayKey();
-  if (S.apv[t]) { toast('오늘은 이미 승인했어요'); return false; }
-  delete S.stOv[t]; save(); tickSeen = null; renderAll();
-  toast(`오늘 시작 시각을 ${hhmm(baseStartMin(t))}로 되돌렸어요`);
+  toast(`오늘 체크와 승인을 지우고 ${hhmm(Math.floor(m))}부터 다시 시작해요`);
   return true;
 }
 /* 화면 색: 흑연(어두운 화면, 기본) · 밝은 낮. 기기마다 따로 기억한다 */
@@ -1342,6 +1280,7 @@ function snapRow(el, px, travel, ms, done){
 function toggleTask(id){
   const t = todayKey(), list = tasksFor(t);
   if (busy || !list.some(x => x.id === id)) return null;
+  if (tOff) { pvNo(); return null; }
   if (S.apv[t]) { toast('부모님이 승인한 날이에요. 바꾸려면 부모님께 말씀드려요'); return null; }
   const L = S.log[t] || (S.log[t] = {done: {}}), before = kidDay(t), on = !L.done[id];
   if (on) L.done[id] = Date.now(); else delete L.done[id];
@@ -1373,7 +1312,7 @@ function commitRow(el, travel){
 }
 listEl.addEventListener('pointerdown', e => {
   const el = e.target.closest('.task');
-  if (!el || dr || busy || performance.now() < lockUntil || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  if (!el || dr || busy || tOff || performance.now() < lockUntil || (e.pointerType === 'mouse' && e.button !== 0)) return;
   if (S.apv[todayKey()] && !el.dataset.self) return;
   const r = el.getBoundingClientRect(), mk = el.querySelector('.mk');
   const travel = Math.max(80, r.width - mk.offsetLeft - mk.offsetWidth - 14);
@@ -1410,6 +1349,7 @@ listEl.addEventListener('click', e => {
   const el = e.target.closest('.task'); if (!el) return;
   if (eatClick) { eatClick = false; return; }
   if (busy) return;
+  if (tOff) { pvNo(); return; }
   if (S.apv[todayKey()] && !el.dataset.self) { toast('부모님이 승인한 날이에요. 내일 또 만나요'); return; }
   if (e.detail === 0) { commitRow(el, 0); return; }
   el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge');
@@ -1585,6 +1525,7 @@ let gate = {mode: 'enter', buf: '', first: '', q: null}, dirty = false, filt = -
 $('#pad').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'].map(k => `<button data-k="${k}" class="${k.length > 1 ? 'sm' : ''}">${k === 'del' ? '지우기' : k === 'ok' ? '확인' : k}</button>`).join('');
 function openGate(forWhat, k){
   if (busy) return;
+  if (tOff) pvEnd(true);
   gate = {mode: S.pin ? 'enter' : 'new1', buf: '', first: '', q: null, for: forWhat, k};
   $('#ed').hidden = true; $('#apv').hidden = true; $('#gate').hidden = false; edMode(false);
   $('#eT').textContent = forWhat === 'apv' ? '부모님 승인' : '부모 설정'; drawGate(); show('set');
@@ -1802,8 +1743,8 @@ function armBtn(b, label, fn){
   b.classList.remove('arm'); b.textContent = b.dataset.old; fn();
 }
 
-/* ---------- 부모 설정: 오른쪽 (승인 · 닉네임 · 시간 · AI · 휴가 · 백업 · 관리자) ---------- */
-function drawSide(){ drawApList(); $('#nkEd').value = S.nick; drawTimeSet(); drawAiSet(); drawVac(); renderAdm(); }
+/* ---------- 부모 설정: 오른쪽 (승인 · 닉네임 · 시간 · AI · 휴가 · 백업 · 비밀번호 · 미리 보기 · 초기화) ---------- */
+function drawSide(){ drawApList(); $('#nkEd').value = S.nick; drawTimeSet(); drawAiSet(); drawVac(); }
 function drawApList(){
   const t = todayKey(), out = [];
   for (let i = 0; i < 7; i++) { const k = addDays(t, -i); if (k < S.start) break; const kd = kidDay(k); if (!kd.rest && kd.d) out.push({k, kd}); }
@@ -1821,16 +1762,14 @@ function drawTimeSet(){
 }
 function drawRestart(){
   const t = todayKey(), ov = S.stOv[t], base = hhmm(baseStartMin(t)), why = restartWhy(t);
-  $('#stRsU').hidden = typeof ov !== 'number' || !!S.apv[t];
   $('#stRsN').textContent = (typeof ov === 'number' ? `오늘은 ${hhmm(Math.floor(ov))}부터 다시 재요 (원래 ${base}). ` : `오늘 시작은 ${base}이에요. `)
-    + (why ? why + '.' : "누르면 오늘만 지금 시각부터 다시 재요. 이미 끝낸 할 일은 그대로 두고, AI 모델도 지금부터 다시 시작해요. 다른 날은 위 시각 그대로예요.");
+    + (why ? why + '.' : '누르면 오늘 체크 · 승인 · 스스로 신청을 모두 지우고 지금 시각부터 다시 재요. AI 모델도 지금부터 다시 시작해요. 다른 날은 위 시각 그대로예요.');
 }
 $('#stRs').onclick = e => {
   const why = restartWhy(todayKey());
   if (why) { toast(why); return; }
-  armBtn(e.currentTarget, '한 번 더 누르면 지금부터 시작해요', () => { restartToday(); drawRestart(); });
+  armBtn(e.currentTarget, '한 번 더 누르면 오늘을 처음부터 다시 해요', () => { restartToday(); drawRestart(); drawApList(); });
 };
-$('#stRsU').onclick = () => { restartUndo(); drawRestart(); };
 $('#stGrid').addEventListener('change', e => {
   const i = e.target.closest('[data-dow]'); if (!i) return;
   const m = minOf(i.value);
@@ -1845,7 +1784,7 @@ const aiLvTx = () => { const fast = Math.round((1 - aiLv(todayKey())) * 1000) / 
 function drawAiSet(){
   $('#aiUpV').textContent = CFG.up ? '켜짐' : '꺼짐'; $('#aiUpV').className = CFG.up ? '' : 'off';
   $('#aiPct').textContent = CFG.pct + '%';
-  $('#aiNote').textContent = `지금 AI 실력: ${aiLvTx()}. 켜 두면 매달 1일에 AI가 걸리는 시간이 ${CFG.pct}%씩 줄어요. 꺼도 지금 실력은 그대로예요. 이 설정은 아이 기록과 관리자 모드에 함께 적용돼요.`;
+  $('#aiNote').textContent = `지금 AI 실력: ${aiLvTx()}. 켜 두면 매달 1일에 AI가 걸리는 시간이 ${CFG.pct}%씩 줄어요. 꺼도 지금 실력은 그대로예요.`;
 }
 /* 설정 하나 바꾸기: 저장하고, 열려 있는 설정 화면과 도전판을 다시 그린다 */
 function cfgSet(k, v){
@@ -1884,197 +1823,50 @@ $('#bkLoad').onclick = () => {
 
 /* ---------- 날짜가 바뀌면 ---------- */
 function checkDay(){
-  if (busy) return;
+  if (busy || tOff) return;
   const t = todayKey();
   if (t !== curDay) { curDay = t; openGrp.clear(); aiStep(); ensureSnaps(); save(); tickSeen = null; renderAll(); progStart(); }
 }
 setInterval(checkDay, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkDay(); raceSig = ''; raceTick(); } });
 
-/* ---------- 관리자 모드 도구: 할 일 완료(걸린 시간 고르기) · 모두 완료 · 다음 · 시계 · 여러 날 빠르게 ---------- */
-const admSave = () => { if (ADM) lsSet(ADM_KEY, JSON.stringify(ADM)); };
-/* 시험 시계를 ts(진짜 시각 기준 숫자)로 옮기고 거기서부터 흐르게 */
-function admSetTs(ts){ const d = new RDate(ts); ADM.date = keyOf(d); ADM.tod = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; ADM.todAt = RDate.now(); admSave(); admCalc(); }
-function admBar(){
-  $('#tbar').hidden = !ADM;
-  if (!ADM) return;
-  const t = todayKey();
-  if (typeof ADM.tod === 'number' && ADM.date !== t) admSetTs(Date.now());
-  const list = tasksFor(t), kd = kidDay(t);
-  const st = !list.length ? '쉬는 날' : S.apv[t] ? `오늘 끝 · ${kd.score}점` : kd.all ? '승인 전' : `할 일 ${kd.d}/${kd.n}`;
-  const now = `${dLabel(t)} ${tsClock(Date.now())}`, html = `<b>${now}</b>${st}`, hd = `${now} · ${st} · 시험 ${daysBetween(ADM.start, t) + 1}일째`;
-  if ($('#tbD').innerHTML !== html) $('#tbD').innerHTML = html;
-  if ($('#tbH').textContent !== hd) $('#tbH').textContent = hd;
-  const ov = S.stOv[t];
-  const rs = !list.length || kd.rest ? '할 일 없는 날' : S.apv[t] ? '승인한 날' : kd.allT ? '다 끝낸 날' : typeof ov === 'number' ? `${hhmm(Math.floor(ov))}부터` : `원래 ${hhmm(baseStartMin(t))}`;
-  if ($('#tbRsV').textContent !== rs) $('#tbRsV').textContent = rs;
-  $('#tbL').classList.toggle('done', !list.length || !!S.apv[t]);
-  $('#tbQ').classList.toggle('done', !list.length || !!S.apv[t]);
-  for (const id of ['tbL', 'tbQ', 'tbN', 'tbM']) $('#' + id).disabled = busy;
-}
-function tMenu(on){ $('#tbMenu').hidden = !on; $('#tbM').setAttribute('aria-expanded', String(!!on)); }
-/* 오늘 할 일을 모두 끝낸 것으로: 시간 잼 할 일은 시작부터 T분 동안 고르게, 마지막이 시작 + T분 */
-function tMarkAll(Tmin){
-  const t = todayKey(), list = tasksFor(t);
-  if (!list.length) return false;
-  const L = S.log[t] || (S.log[t] = {done: {}}), st = startTs(t), tm = timedOf(list);
-  tm.forEach((x, i) => { L.done[x.id] = st + Math.round(Tmin * 60000 * (i + 1) / tm.length); });
-  list.forEach(x => { if (!tm.includes(x)) L.done[x.id] = st + Math.round(Tmin * 60000) + 30000; });
-  save();
+/* ---------- AI 미리 보기: 도전 화면만 몇 분 뒤로 옮겨 보여 준다. 체크 · 저장은 막고, '지금으로'를 누르거나 3분 지나면 돌아온다.
+   오늘 밤 11:59를 넘겨 미리 보지는 않는다 (날짜가 바뀌면 기록이 섞일 수 있어서) ---------- */
+let pvAt = 0;
+function pvGo(min){
+  const real = RDate.now(), d = new RDate(real), end = new RDate(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59).getTime();
+  const want = real + tOff + min * 60000, off = Math.min(want, end) - real;
+  if (off <= tOff) { toast('오늘 밤 11:59까지만 미리 볼 수 있어요'); return false; }
+  if (!tOff) tickSeen = null;
+  tOff = off; pvAt = real; window.Date = FDate; document.body.classList.add('pv');
+  raceSig = ''; renderStatus(); raceTick(); pvBar();
+  if (want > end) toast('오늘 밤 11:59까지만 미리 볼 수 있어요');
   return true;
 }
-const simT = () => Math.round(clamp(CFG.usual * (1 + .07 * gauss(Math.random)), Math.max(30, CFG.usual * .75), TZ() + 20));
-/* 하루 끝내기: 할 일(평소 시간 근처) + 스스로(반반) + 부모님 승인. 그날 요약을 돌려준다 */
-function tFinish(){
-  const t = todayKey(), list = tasksFor(t), row = {t, rest: !list.length};
-  if (!list.length) return row;
-  if (!kidDay(t).all) tMarkAll(simT());
-  const yes = Math.random() < .5;
-  S.self[t] = {st: yes ? 'ok' : 'no', at: Date.now()};
-  S.apv[t] = {at: Date.now()};
-  save();
-  const kd = kidDay(t);
-  return Object.assign(row, {T: kd.allT ? kd.T : null, score: kd.score, self: kd.sSelf > 0});
+function pvEnd(quiet){
+  if (!tOff) return;
+  tOff = 0; window.Date = RDate; document.body.classList.remove('pv');
+  tickSeen = null; renderAll();
+  if (!quiet) toast('지금으로 돌아왔어요');
 }
-$('#tbL').onclick = () => {
-  if (busy || !ADM) return;
-  tMenu(false);
-  const t = todayKey();
-  if (!tasksFor(t).length) { toast("오늘은 할 일이 없는 날이에요. '다음'으로 다음 날로 가요"); return; }
-  if (S.apv[t]) { toast("오늘은 이미 승인했어요. '다음'으로 다음 날로 가요"); return; }
-  const F = TF(), Z = TZ(), U = CFG.usual;
-  const opts = [...new Set([F - 15, F, Math.round((F + U) / 20) * 10, U, Math.round((U + Z) / 20) * 10, Z, Z + 20].map(m => Math.max(10, Math.round(m))))].sort((a, b) => a - b);
-  $('#tpS').textContent = `${tsClock(startTs(t))}에 시작해서 걸린 시간을 골라요. 오늘 할 일이 모두 완료되고 시계가 끝난 시각으로 가요. 스스로 신청과 승인은 직접 해 봐요.`;
-  $('#tpG').innerHTML = opts.map(m => { const tag = m <= F ? '만점' : m >= Z ? '0점' : m === U ? '평소' : ''; return `<button data-m="${m}"><b>${hmTx(m)}</b><small>${tag ? tag + ' · ' : ''}시간 ${timePts(m)}점</small></button>`; }).join('');
-  show('tpk');
-};
-$('#tpG').onclick = e => {
-  const b = e.target.closest('[data-m]'); if (!b) return;
-  hide('tpk');
-  const m = +b.dataset.m, t = todayKey(), back = startTs(t) + (m + 1) * 60000 < Date.now();
-  tMarkAll(m); admSetTs(startTs(t) + (m + 1) * 60000);
-  if (back) tickSeen = null;
-  renderAll();
-  toast(`${durTx(m)} 만에 모두 끝낸 걸로 했어요`);
-};
-$('#tbQ').onclick = () => {
-  if (busy || !ADM) return;
-  tMenu(false);
-  const t = todayKey();
-  if (!tasksFor(t).length) { toast("오늘은 할 일이 없는 날이에요. '다음'으로 다음 날로 가요"); return; }
-  if (S.apv[t]) { toast("오늘은 이미 승인했어요. '다음'으로 다음 날로 가요"); return; }
-  tFinish();
-  /* 최종 순위를 바로 볼 수 있게 시계를 도전 시간이 끝난 뒤로 (자정은 넘기지 않게) */
-  const end = Math.min(startTs(t) + (TZ() + 1) * 60000, parseKey(addDays(t, 1)).getTime() - 60000);
-  if (Date.now() < end) admSetTs(end);
-  renderAll();
-  pushCer(() => showDayResult(t));
-};
-$('#tbN').onclick = () => {
-  if (busy || !ADM) return;
-  tMenu(false);
-  const t = todayKey(), kd = kidDay(t), skipped = !kd.rest && !S.apv[t];
-  admSetTs(startTs(addDays(t, 1)));
-  checkDay(); admBar();
-  if (skipped) toast(kd.d ? '어제는 승인하지 않고 넘겼어요. 스스로 점수 없이 계산돼요' : '어제는 할 일을 하지 않고 넘겼어요');
-};
-function clockTo(ts){ if (busy || !ADM) return; if (ts < Date.now()) tickSeen = null; admSetTs(ts); checkDay(); renderStatus(); raceSig = ''; raceTick(); admBar(); }
-$('#tbC0').onclick = () => clockTo(startTs(todayKey()));
-$('#tbC10').onclick = () => clockTo(Date.now() + 10 * 60000);
-$('#tbC30').onclick = () => clockTo(Date.now() + 30 * 60000);
-$('#tbM').onclick = e => { e.stopPropagation(); tMenu($('#tbMenu').hidden); };
-document.addEventListener('click', e => { if (!$('#tbMenu').hidden && !e.target.closest('#tbMenu') && !e.target.closest('#tbM')) tMenu(false); });
-/* 여러 날 빠르게: 오늘부터 n일을 끝내고 그다음 날 시작 시각에 멈춘다 */
-function tFF(n){
-  if (busy || !ADM) return;
-  tMenu(false); busy = true; cer.length = 0; cerOn = false;
-  const rows = [];
-  for (let i = 0; i < n; i++) {
-    const t = todayKey();
-    aiStep();
-    const row = tFinish();
-    admSetTs(startTs(addDays(t, 1)));
-    curDay = todayKey(); openGrp.clear(); aiStep();
-    if (!row.rest) { const b = dayBoard(t); row.rank = b ? b.me.rank : null; }
-    rows.push(row);
-  }
-  save(); busy = false; tickSeen = null; renderAll();
-  pushCer(() => showFF(rows));
-  progStart();
+const pvNo = () => toast("미리 보는 중이에요. '지금으로'를 누르면 체크할 수 있어요");
+function pvBar(){
+  $('#pvbar').hidden = !tOff;
+  if (!tOff) return;
+  const html = `<b>미리 보기 ${tsClock(Date.now())}</b>지금보다 ${durTx(Math.round(tOff / 60000))} 뒤`;
+  if ($('#pvD').innerHTML !== html) $('#pvD').innerHTML = html;
 }
-function showFF(rows){
-  const done = rows.filter(r => !r.rest), avg = done.length ? done.reduce((s, r) => s + r.score, 0) / done.length : 0;
-  const l = rows.map(r => r.rest ? `<li class="rest"><b>${dLabel(r.t)}</b><span>쉬는 날</span><strong></strong></li>`
-    : `<li><b>${dLabel(r.t)}</b><span>${r.T == null ? '못 끝냄' : hmTx(r.T)}${r.rank ? ` <i>${r.rank}위</i>` : ''}${r.self ? ' <i class="s">★ 스스로</i>' : ''}</span><strong>${r.score}점</strong></li>`).join('');
-  showRes({k: `관리자 모드 · ${rows.length}일 빠르게 보냈어요`, t: `평균 ${Math.round(avg)}점`, b: `<p class="resrk">${dLabel(rows[0].t)} ~ ${dLabel(rows[rows.length - 1].t)} · AI 실력 ${Math.round((1 - aiLv(todayKey())) * 1000) / 10}% 빨라짐</p>`, l: `<ul class="ffl">${l}</ul>`});
-}
-$('#tbRs').onclick = () => { if (busy || !ADM) return; tMenu(false); restartToday(); };
-$('#tb7').onclick = () => tFF(7);
-$('#tb30').onclick = () => tFF(30);
-/* 켜기 · 끄기: 페이지를 다시 불러오지 않고 그 자리에서 날짜 · 저장 칸 · 기록을 바꾼다.
-   아이 기록(oneul-imu-v1)은 관리자 모드에서 건드리지 않고, 메모리에도 따로 들고 있다가 끌 때 그대로 돌려놓는다 */
-let KID_S = null;
-function admRaw(){ try { return JSON.parse(lsGet(ADM_KEY) || 'null'); } catch (e) { return null; } }
-function admData(){ try { const d = JSON.parse(lsGet(ADM_DATA) || 'null'); return d && d.v === 1 && Array.isArray(d.tasks) ? d : null; } catch (e) { return null; } }
-function admEnter(mode){
-  if (busy) return;
-  let data = null, a;
-  if (mode === 'new') {
-    const keep = JSON.parse(JSON.stringify({tasks: S.tasks, cats: S.cats, sample: S.sample, pin: S.pin, sound: S.sound, nick: S.nick, startT: S.startT, vac: S.vac, mig3: 1}));
-    const d0 = keyOf(new RDate());
-    data = Object.assign(fresh(), keep, {start: d0, ai: {hist: {}}});
-    const m = minOf(S.startT[dowOf(d0)]);
-    a = {on: true, date: d0, start: d0, tod: m === null ? 960 : m, todAt: RDate.now()};
-  } else {
-    data = admData(); a = Object.assign({}, admRaw(), {on: true}); delete a.self;
-    if (!data || !/^\d{4}-\d\d-\d\d$/.test(a.date || '') || !/^\d{4}-\d\d-\d\d$/.test(a.start || '')) { toast('이어서 할 시험 기록이 없어요'); return; }
-    if (typeof a.tod === 'number') a.todAt = RDate.now();
-  }
-  admSwitch(a, data);
-  toast(`관리자 모드 · ${dLabel(todayKey())}. 아래 '할 일 완료' · '모두 완료' · '다음'으로 시험해요`);
-}
-function admExit(){
-  if (busy || !ADM) return;
-  admSwitch(null, null);
-  toast('관리자 모드를 껐어요. 아이 기록으로 돌아왔어요');
-}
-function admSwitch(a, data){
-  save();
-  if (a && !ADM) KID_S = S;
-  ADM = a; admClock();
-  if (a) { KEY = ADM_DATA; S = Object.assign(fresh(), data); admSave(); }
-  else {
-    const raw = admRaw(); if (raw) { raw.on = false; lsSet(ADM_KEY, JSON.stringify(raw)); }
-    KEY = KID_KEY; S = fresh();
-    if (!load() && KID_S) S = KID_S;
-    KID_S = null;
-  }
-  migrate(); aiStep(); ensureSnaps();
-  document.querySelectorAll('.ov').forEach(o => { o.hidden = true; });
-  gate.for = null; ap = null; $('#eT').textContent = '부모 설정'; $('#apv').hidden = true; dirty = false; tMenu(false);
-  cer.length = 0; cerOn = false; openGrp.clear(); lastCur = null; tickSeen = null;
-  save(); curDay = todayKey();
-  document.title = ADM ? '오늘의 임무 · 관리자 모드' : '오늘의 임무';
-  drawSnd(); renderAll();
-  progStart();
-}
-$('#tbOff').onclick = admExit;
-function renderAdm(){
-  const raw = admRaw(), t = todayKey(), has = !!admData();
-  $('#admOff').hidden = !ADM;
-  $('#admResume').hidden = !!ADM || !(raw && raw.date && raw.start && has);
-  $('#admNew').textContent = ADM ? '오늘부터 다시 시험 (관리자 기록 지움)' : '오늘부터 새로 시험';
-  $('#recReset').hidden = !!ADM; $('#recNote').hidden = !!ADM;
-  $('#admInfo').textContent = ADM
-    ? `관리자 모드 켜짐 · 시험 날짜 ${dLabel(t)} · ${daysBetween(ADM.start, t) + 1}일째. 여기서 한 일은 아이 기록에 남지 않아요. 아이에게 건네기 전에 꼭 꺼 주세요.`
-    : '날짜와 시각을 옮겨 가며 도전을 미리 해 봐요. 관리자 모드의 기록은 아이 기록과 따로 저장되고, 끄면 아이 기록으로 그대로 돌아가요.' + (raw && raw.date && !ADM && has ? ` 지난 시험: ${dLabel(raw.date)}까지` : '');
-}
-$('#admResume').onclick = () => admEnter('resume');
-$('#admNew').onclick = e => armBtn(e.currentTarget, '한 번 더 누르면 오늘부터 시험해요', () => admEnter('new'));
-/* 기록 완전 초기화(아이 기록): 체크 · 승인 · 점수 · 연속 기록 · 휴가 · AI 실력 기록을 지우고 누른 날부터 새로 시작.
-   할 일 · 분류 · 시작 시각 · 닉네임 · 비밀번호 · 점수 설정은 남긴다. 관리자 모드가 켜져 있을 때는 쓸 수 없다 */
+setInterval(() => { if (!tOff) return; if (RDate.now() - pvAt > 180000) pvEnd(); else pvBar(); }, 1000);
+$('#pv10').onclick = () => { pvGo(10); };
+$('#pv30').onclick = () => { pvGo(30); };
+$('#pvX').onclick = () => pvEnd();
+$('#pvS10').onclick = () => { closeOv('set'); pvGo(10); };
+$('#pvS30').onclick = () => { closeOv('set'); pvGo(30); };
+
+/* 앱 기록 전체 초기화: 체크 · 승인 · 점수 · 연속 기록 · 휴가 · AI 실력 기록을 지우고 누른 날부터 새로 시작.
+   할 일 · 분류 · 시작 시각 · 닉네임 · 비밀번호 · 점수 설정은 남긴다 */
 function resetRecord(){
-  if (ADM || busy) return;
+  if (busy || tOff) return;
   const t = todayKey();
   Object.assign(S, {log: {}, self: {}, apv: {}, days: {}, stOv: {}, vac: [], ai: {hist: {}}, start: t, seenW: mondayOf(t), seenM: monthOf(t)});
   aiStep(); save(); dayCache.clear(); tickSeen = null; dirty = true;
@@ -2082,9 +1874,6 @@ function resetRecord(){
   toast(`기록을 모두 지웠어요. ${dLabel(t)}부터 새로 시작해요`);
 }
 $('#recReset').onclick = e => armBtn(e.currentTarget, '한 번 더 누르면 기록을 모두 지워요', resetRecord);
-$('#admOff').onclick = admExit;
-setInterval(() => { if (ADM && !busy) admBar(); }, 1000);
-if (ADM) document.title = '오늘의 임무 · 관리자 모드';
 
 /* ---------- 시작 ---------- */
 function start(data){
