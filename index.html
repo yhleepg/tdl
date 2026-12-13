@@ -633,7 +633,9 @@ const p2 = n => String(n).padStart(2, '0');
 const keyOf = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
 const parseKey = k => { const a = k.split('-').map(Number); return new Date(a[0], a[1] - 1, a[2]); };
 const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return keyOf(d); };
-const todayKey = () => keyOf(new Date());
+/* 하루가 바뀌는 시각: 새벽 5시. 밤 12시를 넘겨도 새벽 5시 전까지는 전날 도전으로 이어진다 */
+const DAY_H = 5;
+const todayKey = () => { const d = new Date(); if (d.getHours() < DAY_H) d.setDate(d.getDate() - 1); return keyOf(d); };
 const dowOf = k => parseKey(k).getDay();
 const mondayOf = k => addDays(k, -((dowOf(k) + 6) % 7));
 const dayNum = k => { const a = k.split('-').map(Number); return Math.round(RDate.UTC(a[0], a[1] - 1, a[2]) / 864e5); };
@@ -653,7 +655,7 @@ const hmTx = m => { m = Math.max(0, Math.round(m)); return Math.floor(m / 60) + 
 const durTx = m => { m = Math.max(0, Math.round(m)); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}시간 ${r}분` : `${h}시간`) : `${r}분`; };
 const clockTx = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 3600) + ':' + p2(Math.floor(s / 60) % 60) + ':' + p2(s % 60); };
 const minOf = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? clamp(+m[1] * 60 + +m[2], 0, 1439) : null; };
-const hhmm = m => p2(Math.floor(m / 60)) + ':' + p2(m % 60);
+const hhmm = m => { m = ((m % 1440) + 1440) % 1440; return p2(Math.floor(m / 60)) + ':' + p2(m % 60); };  /* 자정을 넘긴 시각(24:30)은 00:30으로 */
 const tsClock = ts => { const d = new Date(ts); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
 
 /* ---------- 데이터 ---------- */
@@ -798,7 +800,7 @@ const timedOf = list => { const a = list.filter(isTimed); return a.length ? a : 
 
 /* ---------- 걸린 시간과 점수 ---------- */
 const TF = () => CFG.full, TZ = () => CFG.zero;
-/* 요일별 시작 시각. '지금부터 다시 시작'을 누른 날은 그날만 S.stOv[날짜]의 시각으로. 지난 날은 고정해 둔 시각 */
+/* 요일별 시작 시각. '오늘 모두 재시작'을 누른 날은 그날만 S.stOv[날짜]의 시각으로(자정을 넘기면 24:00 뒤). 지난 날은 고정해 둔 시각 */
 const baseStartMin = k => { const m = minOf(S.startT[dowOf(k)]); return m === null ? 960 : m; };
 const liveStartMin = k => { const o = S.stOv && S.stOv[k]; return typeof o === 'number' ? o : baseStartMin(k); };
 const startMin = k => { const d = defOf(k); return d ? d.st : liveStartMin(k); };
@@ -1035,7 +1037,7 @@ const sfx = (() => {
 
 /* ---------- 화면: 할 일 목록 ---------- */
 let busy = false, curDay = todayKey();
-function dayTitle(){ const d = new Date(); $('#dTitle').innerHTML = `${d.getMonth() + 1}월 ${d.getDate()}일<span>${DAY[d.getDay()]}요일</span>`; }
+function dayTitle(){ const d = parseKey(todayKey()); $('#dTitle').innerHTML = `${d.getMonth() + 1}월 ${d.getDate()}일<span>${DAY[d.getDay()]}요일</span>`; }
 /* 분류 흐름: 같은 분류끼리 묶고, 우선순위가 가장 높은 안 끝난 분류를 '지금'으로 본다 */
 const openGrp = new Set();
 let lastCur = null;
@@ -1232,7 +1234,8 @@ function restartWhy(t){ return kidDay(t).rest ? '오늘은 할 일이 없는 날
 function restartToday(){
   const t = todayKey(), why = restartWhy(t);
   if (why) { toast(why); return false; }
-  const d = new Date(), m = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+  /* 그날 0시부터 지난 분. 자정을 넘겨 누르면 24:00 뒤로 (예: 00:30 → 24:30) */
+  const d = new Date(), m = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60 + (keyOf(d) !== t ? 1440 : 0);
   delete S.log[t]; delete S.apv[t]; delete S.self[t];
   S.stOv[t] = Math.round(m * 60) / 60; save(); tickSeen = null; renderAll();
   toast(`오늘 체크와 승인을 지우고 ${hhmm(Math.floor(m))}부터 다시 시작해요`);
@@ -1831,16 +1834,16 @@ setInterval(checkDay, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { checkDay(); raceSig = ''; raceTick(); } });
 
 /* ---------- AI 미리 보기: 도전 화면만 몇 분 뒤로 옮겨 보여 준다. 체크 · 저장은 막고, '지금으로'를 누르거나 3분 지나면 돌아온다.
-   오늘 밤 11:59를 넘겨 미리 보지는 않는다 (날짜가 바뀌면 기록이 섞일 수 있어서) ---------- */
+   하루가 바뀌는 새벽 5시를 넘겨 미리 보지는 않는다 (날짜가 바뀌면 기록이 섞일 수 있어서) ---------- */
 let pvAt = 0;
 function pvGo(min){
-  const real = RDate.now(), d = new RDate(real), end = new RDate(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59).getTime();
+  const real = RDate.now(), e = parseKey(curDay); e.setDate(e.getDate() + 1); e.setHours(DAY_H, 0, 0, 0); const end = e.getTime() - 60000;
   const want = real + tOff + min * 60000, off = Math.min(want, end) - real;
-  if (off <= tOff) { toast('오늘 밤 11:59까지만 미리 볼 수 있어요'); return false; }
+  if (off <= tOff) { toast('하루가 바뀌는 새벽 5시 전까지만 미리 볼 수 있어요'); return false; }
   if (!tOff) tickSeen = null;
   tOff = off; pvAt = real; window.Date = FDate; document.body.classList.add('pv');
   raceSig = ''; renderStatus(); raceTick(); pvBar();
-  if (want > end) toast('오늘 밤 11:59까지만 미리 볼 수 있어요');
+  if (want > end) toast('하루가 바뀌는 새벽 5시 전까지만 미리 볼 수 있어요');
   return true;
 }
 function pvEnd(quiet){
