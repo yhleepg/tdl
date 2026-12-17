@@ -47,7 +47,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #bRank svg{color:var(--gold-t)}
 .clk{flex:none;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
 #ckT{font-size:clamp(40px,calc(4vh + 18px),64px);font-weight:800;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-#ckT.pre{color:var(--kt8fa3aa)}
+#ckT.pre,#ckT.brk{color:var(--kt8fa3aa)}
 #ckT.warn{color:var(--ktffd27a)}
 #ckT.over{color:var(--ktff8a5c)}
 #ckT.fin{color:var(--kt7fe0a8)}
@@ -587,6 +587,11 @@ body.pv #nx{opacity:.45}
           <div class="stg" id="stGrid"></div>
           <div class="rst"><button class="btn ghost" id="stRs">오늘 모두 재시작</button></div>
           <p class="note" id="stRsN"></p>
+          <h3>쉬는 시간<small>요일마다 · 개인 스케줄 동안 도전을 멈춰요</small></h3>
+          <div class="tsel"><label>요일<select class="in" id="bkD" aria-label="쉬는 요일"></select></label><label>시작<select class="in" id="bkS" aria-label="쉬는 시간 시작"></select></label><label>끝<select class="in" id="bkE" aria-label="쉬는 시간 끝"></select></label></div>
+          <button class="btn ghost" id="bkAdd">쉬는 시간 넣기</button>
+          <ul class="sfl" id="bkList" style="margin-top:8px"></ul>
+          <p class="note">쉬는 시간에는 아이 시계와 AI 모델이 함께 멈추고, 0점 시간도 그만큼 뒤로 밀려요. 쉬는 시간에 체크한 할 일은 쉬는 시간이 시작된 때 끝낸 것으로 쳐요. 요일마다 하나씩 넣을 수 있어요.</p>
           <h3>점수 · AI<small>걸린 시간 점수와 AI 모델 실력</small></h3>
           <div class="tsel"><label>만점 시간<select class="in" id="tcF"></select></label><label>0점 시간<select class="in" id="tcZ"></select></label><label>평소 걸리는 시간<select class="in" id="tcU"></select></label></div>
           <p class="note">'시간 잼' 할 일을 모두 끝낸 때까지가 걸린 시간이에요. 만점 시간 안이면 시간 점수 30점, 0점 시간부터 0점, 그 사이는 고르게 줄어요. 평소 걸리는 시간은 AI 모델 실력의 기준이에요.</p>
@@ -608,7 +613,7 @@ body.pv #nx{opacity:.45}
           <p class="note">누르면 설정을 닫고 지금보다 10분 · 30분 뒤의 도전 화면을 보여 줘요. 미리 보는 동안에는 체크할 수 없고 아무것도 저장되지 않아요. '지금으로'를 누르거나 3분이 지나면 지금으로 돌아와요.</p>
           <div class="row2"><button class="btn ghost" id="pvS10">+10분 미리 보기</button><button class="btn ghost" id="pvS30">+30분 미리 보기</button></div>
           <h3>초기화</h3>
-          <p class="note" id="recNote">앱 기록 전체 초기화: 체크 · 승인 · 점수 · 연속 기록 · 휴가를 모두 지우고 누른 날부터 새로 시작해요. 할 일 · 시작 시각 · 닉네임 · 비밀번호는 그대로예요.</p>
+          <p class="note" id="recNote">앱 기록 전체 초기화: 체크 · 승인 · 점수 · 연속 기록 · 휴가를 모두 지우고 누른 날부터 새로 시작해요. 할 일 · 시작 시각 · 쉬는 시간 · 닉네임 · 비밀번호는 그대로예요.</p>
           <button class="btn ghost" id="recReset">앱 기록 전체 초기화</button>
         </section>
       </div>
@@ -719,7 +724,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch
 try { localStorage.removeItem('oneul-imu-admin'); localStorage.removeItem('oneul-imu-admin-v1'); } catch (e) {}
 function fresh(){
   return {v: 1, start: todayKey(), tasks: SAMPLE.map(t => ({...t, cat: SAMPLE_CAT[t.id] || '', days: t.days.slice()})), cats: DEF_CATS.map(c => ({...c})), sample: true, log: {}, sound: true, pin: null,
-    self: {}, apv: {}, nick: '', startT: DEF_START.slice(), ai: {hist: {}}, vac: [], seenW: '', seenM: '', days: {}};
+    self: {}, apv: {}, nick: '', startT: DEF_START.slice(), brk: [null, null, null, null, null, null, null], ai: {hist: {}}, vac: [], seenW: '', seenM: '', days: {}};
 }
 let S = fresh();
 function load(){
@@ -751,6 +756,9 @@ function migrate(){
   for (const k of ['self', 'apv', 'log']) if (!S[k] || typeof S[k] !== 'object') S[k] = {};
   if (!Array.isArray(S.startT) || S.startT.length !== 7) S.startT = DEF_START.slice();
   S.startT = S.startT.map((v, i) => minOf(v) === null ? DEF_START[i] : hhmm(minOf(v)));
+  /* 쉬는 시간: 요일마다 없음(null) 또는 {s, e} (그날 0시부터 분) */
+  if (!Array.isArray(S.brk) || S.brk.length !== 7) S.brk = [null, null, null, null, null, null, null];
+  S.brk = S.brk.map(b => b && Number.isFinite(b.s) && Number.isFinite(b.e) && b.s >= 0 && b.e <= 1440 && b.e > b.s ? {s: Math.round(b.s), e: Math.round(b.e)} : null);
   delete S.tcfg;
   if (!S.ai || typeof S.ai !== 'object' || !S.ai.hist || typeof S.ai.hist !== 'object') S.ai = {hist: {}};
   if (!Array.isArray(S.vac)) S.vac = [];
@@ -761,6 +769,7 @@ function migrate(){
   /* 지난 날 고정 기록: 모양이 맞지 않는 날은 지우고(그날은 지금 설정으로 다시 고정) */
   if (!S.days || typeof S.days !== 'object' || Array.isArray(S.days)) S.days = {};
   for (const [k, d] of Object.entries(S.days)) if (!/^\d{4}-\d\d-\d\d$/.test(k) || !d || !Array.isArray(d.t) || ![d.st, d.f, d.z, d.u, d.ld].every(Number.isFinite)) delete S.days[k];
+    else if (d.b != null && !(Array.isArray(d.b) && d.b.length === 2 && d.b.every(Number.isFinite) && d.b[1] > d.b[0])) delete d.b;
 }
 /* 점수 · AI 설정: 부모 설정에서 바꾼다. 지난 날은 그날 고정해 둔 값으로 계산한다 */
 function normCfg(c){
@@ -804,7 +813,17 @@ const TF = () => CFG.full, TZ = () => CFG.zero;
 const baseStartMin = k => { const m = minOf(S.startT[dowOf(k)]); return m === null ? 960 : m; };
 const liveStartMin = k => { const o = S.stOv && S.stOv[k]; return typeof o === 'number' ? o : baseStartMin(k); };
 const startMin = k => { const d = defOf(k); return d ? d.st : liveStartMin(k); };
-const startTs = k => { const d = parseKey(k), m = startMin(k); d.setHours(Math.floor(m / 60), Math.floor(m % 60), Math.round((m % 1) * 60), 0); return d.getTime(); };
+const atMin = (k, m) => { const d = parseKey(k); d.setHours(Math.floor(m / 60), Math.floor(m % 60), Math.round((m % 1) * 60), 0); return d.getTime(); };
+const startTs = k => atMin(k, startMin(k));
+/* 쉬는 시간: 요일마다 하나. 그 사이에는 아이 시계 · AI 모델 · 0점 시간이 모두 멈춘다. 지난 날은 고정해 둔 값 */
+const liveBrk = k => { const b = S.brk && S.brk[dowOf(k)]; return b ? [b.s, b.e] : null; };
+const brkMin = k => { const d = defOf(k); return d ? (d.b || null) : liveBrk(k); };
+/* 그날 쉬는 시간(시각). 시작 전에 끝나는 것은 없는 것으로, 시작 전에 걸친 것은 시작부터 */
+const brkTs = (k, st) => { const b = brkMin(k); if (!b) return null; const be = atMin(k, b[1]); return be > st ? [Math.max(atMin(k, b[0]), st), be] : null; };
+/* 시작부터 ts까지 실제로 도전한 분(쉬는 시간 뺌) · 도전한 분이 a가 되는 시각 */
+const actMin = (st, br, ts) => ((ts - st) - (br && ts > br[0] ? Math.min(ts, br[1]) - br[0] : 0)) / 60000;
+const realTs = (st, br, a) => { const t = st + a * 60000; return br && t > br[0] ? t + br[1] - br[0] : t; };
+const inBrk = (br, now) => !!br && now >= br[0] && now < br[1];
 const timePts = (T, f = CFG.full, z = CFG.zero) => Math.round(W.time * clamp((z - T) / Math.max(1, z - f), 0, 1));
 const selfState = k => (S.self && S.self[k] && S.self[k].st) || '';
 /* 순위는 기록을 시작한 날부터 친다. 첫 주는 그날부터 그 주 일요일까지, 첫 달은 그날부터 그달 말까지 */
@@ -815,7 +834,7 @@ function kidDay(k){
   if (!n) return {rest: true, n: 0, d: 0, score: 0, sTask: 0, sTime: 0, sSelf: 0, all: false, allT: false, T: null};
   const L = S.log[k] || {done: {}}, d = list.filter(x => L.done[x.id]).length, tm = timedOf(list), allT = tm.every(x => L.done[x.id]);
   let T = null, endAt = null;
-  if (allT) { endAt = Math.max(...tm.map(x => L.done[x.id])); T = Math.max(0, (endAt - startTs(k)) / 60000); }
+  if (allT) { endAt = Math.max(...tm.map(x => L.done[x.id])); const st = startTs(k); T = Math.max(0, actMin(st, brkTs(k, st), endAt)); }
   const cf = cfgOf(k), all = d === n, sTask = Math.round(W.task * d / n), sTime = allT ? timePts(T, cf.full, cf.zero) : 0, sSelf = all && selfState(k) === 'ok' ? W.self : 0;
   return {rest: false, n, d, all, allT, T, endAt, sTask, sTime, sSelf, score: sTask + sTime + sSelf};
 }
@@ -844,7 +863,7 @@ const defMat = new WeakMap();
 let snapDirty = false;
 function snapDay(k){
   const list = liveTasks(k), tm = list.filter(liveTimed), avg = avgTimed();
-  return {t: list.map(x => [x.id, x.title || '', liveTimed(x) ? 1 : 0, grpKey(x)]), st: liveStartMin(k), f: CFG.full, z: CFG.zero, u: CFG.usual,
+  return {t: list.map(x => [x.id, x.title || '', liveTimed(x) ? 1 : 0, grpKey(x)]), st: liveStartMin(k), b: liveBrk(k), f: CFG.full, z: CFG.zero, u: CFG.usual,
     ld: avg ? .85 + .15 * (tm.length || list.length) / avg : 1};
 }
 function defOf(k){
@@ -867,15 +886,16 @@ function dayCtx(k){
   const list = tasksFor(k), d = defOf(k), cf = d ? {full: d.f, zero: d.z, usual: d.u} : CFG;
   let load = 1;
   if (d) load = d.ld; else { const avg = avgTimed(); load = avg ? .85 + .15 * timedOf(list).length / avg : 1; }
-  return {k, n: list.length, st: startTs(k), lv: aiLv(k), load, dow: dowOf(k), U: cf.usual, full: cf.full, zero: cf.zero};
+  const st = startTs(k);
+  return {k, n: list.length, st, br: brkTs(k, st), lv: aiLv(k), load, dow: dowOf(k), U: cf.usual, full: cf.full, zero: cf.zero};
 }
 /* 그날 모델 20개의 결과. 날짜와 모델로 정해지는 난수라 새로고침해도 같다. rev = 순위표에 점수가 들어오는 시각(늦어도 도전이 끝나는 0점 시간).
    미국 · 중국 모델은 언제나 다 끝내고 스스로 하며, 다른 나라 모델 중 가장 빠른 모델보다 먼저 끝낸다 */
 const dayCache = new Map();
 function aiDayAll(c){
-  const key = [c.k, c.n, c.st, c.lv, c.load.toFixed(4), c.U, c.full, c.zero].join('|'), hit = dayCache.get(key);
+  const key = [c.k, c.n, c.st, c.br ? c.br.join(',') : '', c.lv, c.load.toFixed(4), c.U, c.full, c.zero].join('|'), hit = dayCache.get(key);
   if (hit) return hit;
-  const res = new Map(), U = c.U, close = c.st + c.zero * 60000;
+  const res = new Map(), U = c.U, close = realTs(c.st, c.br, c.zero);
   const base = a => U * a.mu * c.lv * c.load * (a.mod ? DMOD[a.mod](c.dow) : 1);
   let minT = Infinity;
   for (const a of AIS) {
@@ -884,7 +904,7 @@ function aiDayAll(c){
     let o;
     if (u1 < a.skip) o = {st: 'skip', score: 0, rev: close};
     else if (c.n > 1 && u2 >= a.full) { const d = clamp(Math.round(c.n * (.5 + .35 * r())), 1, c.n - 1); o = {st: 'part', d, Tp: clamp(base(a) * (1 + a.sd * gauss(r)), U * .55, U * 1.7), score: Math.round(W.task * d / c.n), rev: close}; }
-    else { const T = clamp(base(a) * (1 + a.sd * gauss(r)), U * .55, U * 1.7), self = r() < a.self; o = {st: 'full', T, self, score: W.task + timePts(T, c.full, c.zero) + (self ? W.self : 0), rev: Math.min(c.st + T * 60000, close)}; minT = Math.min(minT, T); }
+    else { const T = clamp(base(a) * (1 + a.sd * gauss(r)), U * .55, U * 1.7), self = r() < a.self; o = {st: 'full', T, self, score: W.task + timePts(T, c.full, c.zero) + (self ? W.self : 0), rev: Math.min(realTs(c.st, c.br, T), close)}; minT = Math.min(minT, T); }
     res.set(a.id, o);
   }
   for (const a of AIS) {
@@ -893,7 +913,7 @@ function aiDayAll(c){
     let T = clamp(base(a) * (1 + a.sd * gauss(r)), U * .5, U * 1.7);
     if (isFinite(minT)) T = Math.min(T, minT - 1.5 - 4 * r());
     T = Math.max(T, U * .4);
-    res.set(a.id, {st: 'full', T, self: true, score: W.task + timePts(T, c.full, c.zero) + W.self, rev: Math.min(c.st + T * 60000, close)});
+    res.set(a.id, {st: 'full', T, self: true, score: W.task + timePts(T, c.full, c.zero) + W.self, rev: Math.min(realTs(c.st, c.br, T), close)});
   }
   for (const a of AIS) { const o = res.get(a.id); o.plan = planOf(c, a, o); }
   if (dayCache.size > 600) dayCache.clear();
@@ -944,8 +964,8 @@ function rankify(rows, same){ let prev = null; rows.forEach((x, i) => { x.rank =
 function dayBoard(k){
   const kd = kidDay(k);
   if (kd.rest) return null;
-  const t = todayKey(), live = k === t, now = Date.now(), c = dayCtx(k), res = aiDayAll(c), close = c.st + c.zero * 60000, e = (now - c.st) / 60000;
-  const over = k < t || (live && now >= close);
+  const t = todayKey(), live = k === t, now = Date.now(), c = dayCtx(k), res = aiDayAll(c), close = realTs(c.st, c.br, c.zero), e = actMin(c.st, c.br, now);
+  const over = k < t || (live && now >= close), brkNow = live && !over && inBrk(c.br, now);
   const tm = timedOf(tasksFor(k)), L = S.log[k] || {done: {}}, pd = tm.filter(x => L.done[x.id]).length;
   /* 오늘 도전 중이고 아직 못 끝냈으면 순위 대신 '-' */
   const me = {me: true, id: 'me', f: ME_FLAG, n: S.nick || '나', score: kd.score, T: kd.allT ? kd.T : null, self: kd.sSelf > 0, st: kd.allT ? 'full' : 'run', d: kd.d, nn: kd.n, pd, pn: tm.length, p: tm.length ? pd / tm.length : 0, run: live && !kd.allT && now < close};
@@ -953,13 +973,13 @@ function dayBoard(k){
   for (const a of AIS) {
     const o = res.get(a.id), x = {a, id: a.id, f: a.f, n: a.n, v: a.v, k: a.k, c: a.c, tag: a.tag, score: o.score, T: o.st === 'full' ? o.T : null, self: !!o.self, st: o.st, d: o.d, nn: c.n, at: o.rev};
     const z = k > t ? {s: 'pre', p: 0} : over ? (o.st === 'full' ? {s: 'fin', p: 1} : o.st === 'part' ? {s: 'stop', p: o.d / c.n} : {s: 'off', p: 0}) : aiState(o, e);
-    x.s = z.s; x.p = z.p;
+    x.s = brkNow && z.s === 'work' ? 'rest' : z.s; x.p = z.p;  /* 쉬는 시간에는 모두 쉬는 모습 */
     if (k > t || (live && now < o.rev)) wait.push(x); else rows.push(x);
   }
   rows.sort(cmpD);
   rankify(rows, (p, x) => p.score === x.score && Math.round(tKey(p)) === Math.round(tKey(x)));
   wait.sort((p, q) => q.p - p.p);
-  return {k, rows, wait, me, kd, live, over, total: AIS.length + 1};
+  return {k, rows, wait, me, kd, live, over, total: AIS.length + 1, brk: brkNow ? c.br : null};
 }
 /* 여러 날 순위(주간 · 월간): 점수 합계, 같으면 평균 시간이 빠른 쪽. 랭킹 시작 전 날과 앞날은 뺀다 */
 function rangeBoard(from, to){
@@ -1110,11 +1130,12 @@ function renderStatus(){
     : kd.all ? '<b>모두 완료!</b> 부모님 승인을 받으면 점수가 확정돼요'
     : kd.allT ? `<b>${durTx(kd.T)} 만에 성공!</b> 남은 일도 끝내요`
     : Date.now() < st ? `<b>${tsClock(st)}</b>부터 시간을 재요. 미리 해도 좋아요`
+    : inBrk(brkTs(t, st), Date.now()) ? `<b>쉬는 시간</b>이에요. ${tsClock(brkTs(t, st)[1])}부터 다시 재요`
     : cg ? `지금은 <b>${esc(cg.name)}</b> 차례예요` : '끝낸 일은 오른쪽으로 밀어요';
 }
 
 /* ---------- 화면: 도전판 (실시간 진행 막대: 학습 중 초록 · 쉬는 중 회색 · 완료 금색 · 나 하늘색) ---------- */
-let raceSig = '', tickSeen = null, blipAt = 0, lastWk = '';
+let raceSig = '', tickSeen = null, blipAt = 0, lastWk = '', statKey = '';
 const setTx = (sel, v) => { const el = $(sel); if (el && el.textContent !== v) el.textContent = v; };
 const aiNm = x => `${x.n}${x.v ? '-' + x.v : ''}${x.k ? ` (${x.k})` : ''}`;
 const nameHtml = x => x.me ? `${esc(x.n)} <small>(나)</small>` : `<bdi>${esc(x.n)}</bdi>${x.v ? '-' + x.v : ''}${x.k ? ` <small>(${esc(x.k)})</small>` : ''}`;
@@ -1175,7 +1196,7 @@ function weekHtml(t){
   }).join('');
 }
 function renderRace(b){
-  const t = todayKey(), now = Date.now(), st = startTs(t), close = st + TZ() * 60000;
+  const t = todayKey(), now = Date.now(), st = startTs(t), close = realTs(st, brkTs(t, st), TZ());
   setTx('#rKick', tOff ? `미리 보기 · ${tsClock(now)} (${durTx(Math.round(tOff / 60000))} 뒤)` : `오늘의 도전 · ${dLabel(t)}`);
   setTx('#cStreakN', String(curStreak()));
   const wk = weekHtml(t); if (wk !== lastWk) { lastWk = wk; $('#wk').innerHTML = wk; }
@@ -1193,16 +1214,18 @@ function renderRace(b){
   const finIds = ais.filter(x => x.s === 'fin').map(x => x.id);
   if (tickSeen === null) tickSeen = new Set(finIds);
   else { let nw = 0; for (const id of finIds) if (!tickSeen.has(id)) { tickSeen.add(id); nw++; } if (nw && b.live && !b.over && now - blipAt > 4000) { blipAt = now; sfx.ai(); } }
-  setTx('#rTitle', kd.allT ? (kd.T < 1 ? '시작 전에 다 끝냈어요!' : `도전 성공! ${durTx(kd.T)}`) : now < st ? `${tsClock(st)}에 시작해요` : now < close ? '도전 중' : '도전 시간이 끝났어요');
+  setTx('#rTitle', kd.allT ? (kd.T < 1 ? '시작 전에 다 끝냈어요!' : `도전 성공! ${durTx(kd.T)}`) : now < st ? `${tsClock(st)}에 시작해요` : b.brk ? '쉬는 시간' : now < close ? '도전 중' : '도전 시간이 끝났어요');
   setTx('#bRankN', me.run ? '랭킹' : `${me.rank}위`);
   const lg = b.over ? `<span class="lg f">끝냄 <b>${cnt.fin}</b></span><span class="lg r">못 끝냄 <b>${ais.length - cnt.fin}</b></span>`
     : now < st ? `<span class="lg r">시작 전 <b>${ais.length}</b></span>`
+    : b.brk ? `<span class="lg r">쉬는 시간 <b>${ais.length - cnt.fin}</b></span><span class="lg f">끝냄 <b>${cnt.fin}</b></span>`
     : `<span class="lg w">학습 중 <b>${cnt.work}</b></span><span class="lg r">쉬는 중 <b>${cnt.rest}</b></span><span class="lg f">끝냄 <b>${cnt.fin}</b></span>`;
   if ($('#ckI').innerHTML !== lg) $('#ckI').innerHTML = lg;
   /* 쉬지 않는 모델은 자극으로, 쉬는 모델은 힘내는 기회로 */
   setTx('#ckM', kd.allT ? `지금 ${me.rank}위 / ${b.total}` + (S.apv[t] || !kd.all || selfState(t) === 'no' ? '' : ` · 스스로 인정받으면 +${W.self}점`)
     : now < st ? `${tsClock(st)}에 AI 모델 ${AIS.length}개와 함께 시작해요`
     : b.over ? '오늘 도전 시간은 끝났어요. 남은 일도 끝내요'
+    : b.brk ? `쉬는 시간이에요. ${tsClock(b.brk[1])}에 AI 모델과 함께 다시 시작해요`
     : cnt.rest ? `지금 모델 ${cnt.rest}개가 쉬고 있어요. 이때 앞질러요!`
     : cnt.fin ? `벌써 ${cnt.fin}개가 끝냈어요. 쉬지 않는 모델을 따라잡아요!`
     : '모든 모델이 쉬지 않고 학습 중이에요. 힘내요!');
@@ -1212,11 +1235,11 @@ function renderRace(b){
 function updateClock(){
   const t = todayKey(), el = $('#ckT');
   if (!tasksFor(t).length) { setTx('#ckT', ''); return; }
-  const kd = kidDay(t), st = startTs(t), now = Date.now();
+  const kd = kidDay(t), st = startTs(t), br = brkTs(t, st), now = Date.now();
   let txt, cls = '';
   if (kd.allT) { txt = clockTx(kd.T * 60000); cls = 'fin'; }
   else if (now < st) { txt = '−' + clockTx(st - now); cls = 'pre'; }
-  else { const m = (now - st) / 60000; txt = clockTx(now - st); cls = m > TZ() ? 'over' : m > TF() ? 'warn' : ''; }
+  else { const m = actMin(st, br, now); txt = clockTx(m * 60000); cls = inBrk(br, now) ? 'brk' : m > TZ() ? 'over' : m > TF() ? 'warn' : ''; }
   if (el.textContent !== txt) el.textContent = txt;
   if (el.className !== cls) el.className = cls;
 }
@@ -1226,7 +1249,10 @@ function raceTick(){
   const t = todayKey();
   if (tOff && t !== curDay) { pvEnd(); return; }
   if (t !== curDay) { checkDay(); return; }
-  renderRace(dayBoard(t));
+  const b = dayBoard(t); renderRace(b);
+  /* 시작할 때 · 쉬는 시간이 시작하고 끝날 때 위쪽 안내 글도 바꾼다 */
+  const sk = !b ? 'x' : Date.now() < startTs(t) ? 'pre' : b.brk ? 'brk' : 'run';
+  if (sk !== statKey) { statKey = sk; renderStatus(); }
 }
 function renderAll(){ dayTitle(); renderList(); renderStatus(); raceSig = ''; raceTick(); pvBar(); }
 /* 오늘 모두 재시작: 오늘 체크 · 승인 · 스스로 신청을 지우고 오늘 시작 시각을 지금으로 바꾼다. AI 모델도 지금부터 다시 달린다. 다른 날은 요일별 시작 시각 그대로 */
@@ -1403,8 +1429,8 @@ $('#resOk').onclick = () => { hide('res'); nextCer(); };
 /* 결과 카드: 시간 띠. 순위대로, 모델마다 일한 구간(초록) · 쉰 구간(회색) · 끝낸 때(금색). 나는 할 일을 끝낼 때마다 파란 눈금 */
 function stripsHtml(b){
   const k = b.k, c = dayCtx(k), res = aiDayAll(c), st = c.st, kd = b.kd;
-  const eNow = k === todayKey() && !b.over ? (Date.now() - st) / 60000 : Infinity;
-  const L = S.log[k] || {done: {}}, ticks = timedOf(tasksFor(k)).map(x => L.done[x.id]).filter(Boolean).map(ts => (ts - st) / 60000);
+  const eNow = k === todayKey() && !b.over ? actMin(st, c.br, Date.now()) : Infinity;
+  const L = S.log[k] || {done: {}}, ticks = timedOf(tasksFor(k)).map(x => L.done[x.id]).filter(Boolean).map(ts => Math.max(0, actMin(st, c.br, ts)));
   let end = c.zero;
   for (const a of AIS) { const o = res.get(a.id); if (o.st === 'full') end = Math.max(end, o.T); }
   ticks.forEach(t => { end = Math.max(end, t); });
@@ -1428,7 +1454,7 @@ function stripsHtml(b){
     : x.st === 'skip' ? '쉼' : x.st === 'part' ? `${x.d}/${x.nn}개` : (x.self ? '<b>★</b> ' : '') + hmTx(x.T);
   const row = (x, wt) => { const nr = wt || (x.me && x.run); return `<li class="${x.me ? 'me' : ''}${wt ? ' wt' : ''}"><b class="rk${nr ? '' : ' r' + x.rank}">${nr ? '-' : x.rank}</b><span class="flg">${x.f}</span><span class="nm">${esc(x.me ? x.n : x.k || x.n)}</span><span class="tb">${strip(x)}</span><span class="tm">${right(x, wt)}</span></li>`; };
   const f = c.full / end, mid = f > .18 && f < .82;
-  return `<div class="tsx"><div class="tsh"><span></span><span></span><span></span><span class="ax"><span style="left:0">${tsClock(st)}</span>${mid ? `<span style="left:${(f * 100).toFixed(2)}%">만점</span>` : ''}<span style="left:100%">${tsClock(st + end * 60000)}</span></span><span></span></div>`
+  return `<div class="tsx"><div class="tsh"><span></span><span></span><span></span><span class="ax"><span style="left:0">${tsClock(st)}</span>${mid ? `<span style="left:${(f * 100).toFixed(2)}%">만점</span>` : ''}<span style="left:100%">${tsClock(realTs(st, c.br, end))}</span></span><span></span></div>`
     + `<div class="tsw"><ul>${b.rows.map(x => row(x, false)).join('')}${b.wait.map(x => row(x, true)).join('')}</ul>${mid ? `<i class="gl" style="left:calc(122px + (100% - 174px) * ${f.toFixed(4)})"></i>` : ''}</div>`
     + `<p class="tsk"><span><i class="w"></i>학습</span><span><i class="r"></i>쉼</span><span><i class="fn"></i>끝냄</span><span><i class="tk"></i>내가 할 일을 끝낸 때</span></p></div>`;
 }
@@ -1585,7 +1611,8 @@ function drawApv(){
   $('#apK').textContent = `${dLabel(k)}${today ? ' · 오늘' : ''} 결과`;
   $('#apT').textContent = ap.redo ? (today ? '다시 해야 할 일을 눌러 고르세요' : '바꿀 할 일을 눌러 고르세요') : S.apv[k] ? '이미 승인한 날이에요. 바꿀 게 있으면 다시 승인해 주세요' : kd.all ? '할 일을 모두 끝냈어요. 결과물을 확인하고 승인해 주세요' : `할 일 ${kd.d}/${kd.n}개를 끝냈어요`;
   $('#apL').innerHTML = list.map(x => { const on = !!L.done[x.id], pk = ap.redo && ap.redo.has(x.id); return `<li class="${on ? '' : 'no'}${pk ? ' pick' : ''}${ap.redo && !today ? ' fix' : ''}" data-id="${esc(x.id)}"><span class="ck">${pk ? (on ? '↺' : '+') : on ? '✓' : '·'}</span><span class="nm">${esc(x.title)}</span><small>${pk && !today ? (on ? '안 함으로' : '함으로') : on ? tsClock(L.done[x.id]) : '안 함'}</small></li>`; }).join('');
-  $('#apTm').innerHTML = kd.allT ? `걸린 시간 <b>${durTx(kd.T)}</b> · ${tsClock(startTs(k))} 시작 → ${tsClock(kd.endAt)}` : '시간 점수는 공부·연습 할 일을 모두 끝내야 받아요';
+  const ast = startTs(k), abr = brkTs(k, ast), abm = abr && kd.allT && kd.endAt > abr[0] ? Math.round((Math.min(kd.endAt, abr[1]) - abr[0]) / 60000) : 0;
+  $('#apTm').innerHTML = kd.allT ? `걸린 시간 <b>${durTx(kd.T)}</b> · ${tsClock(ast)} 시작 → ${tsClock(kd.endAt)}${abm > 0 ? ` (쉬는 시간 ${durTx(abm)} 뺌)` : ''}` : '시간 점수는 공부·연습 할 일을 모두 끝내야 받아요';
   $('#apSelf').hidden = !kd.all;
   $('#apSelfN').textContent = selfState(k) === 'req' ? '아이가 신청했어요' : '아이는 신청하지 않았어요';
   $('#apY').classList.toggle('on', ap.self); $('#apN').classList.toggle('on', !ap.self);
@@ -1626,7 +1653,7 @@ $('#apRedoGo').onclick = () => {
   /* 지난 날: 고른 일을 했음 ↔ 안 함으로 바꾸고, 다시 승인하도록 승인 화면으로 돌아간다 */
   if (k !== todayKey()) {
     const L = S.log[k] || (S.log[k] = {done: {}}), times = Object.values(L.done).filter(Number.isFinite);
-    const at = times.length ? Math.max(...times) : startTs(k) + cfgOf(k).zero * 60000;
+    const at = times.length ? Math.max(...times) : (st => realTs(st, brkTs(k, st), cfgOf(k).zero))(startTs(k));
     ap.redo.forEach(id => { if (L.done[id]) delete L.done[id]; else L.done[id] = at; });
     delete S.apv[k];
     save(); dirty = true; ap.redo = null; drawApv();
@@ -1747,7 +1774,16 @@ function armBtn(b, label, fn){
 }
 
 /* ---------- 부모 설정: 오른쪽 (승인 · 닉네임 · 시간 · AI · 휴가 · 백업 · 비밀번호 · 미리 보기 · 초기화) ---------- */
-function drawSide(){ drawApList(); $('#nkEd').value = S.nick; drawTimeSet(); drawAiSet(); drawVac(); }
+function drawSide(){ drawApList(); $('#nkEd').value = S.nick; drawTimeSet(); drawBrk(); drawAiSet(); drawVac(); }
+/* 쉬는 시간: 요일 · 시작 · 끝을 고르고 넣는다. 같은 요일에 다시 넣으면 바꾼다 */
+const BK_DAYS = [1, 2, 3, 4, 5, 6, 0];
+function drawBrk(){
+  const tm = cur => { let h = ''; for (let m = 300; m <= 1430; m += 10) h += `<option value="${m}"${m === cur ? ' selected' : ''}>${hhmm(m)}</option>`; return h; };
+  if (!$('#bkD').options.length) { $('#bkD').innerHTML = BK_DAYS.map(d => `<option value="${d}"${d === 6 ? ' selected' : ''}>${DAY[d]}요일</option>`).join(''); $('#bkS').innerHTML = tm(720); $('#bkE').innerHTML = tm(900); }
+  const rows = BK_DAYS.filter(d => S.brk[d]).map(d => `<li><span>${DAY[d]}요일 ${hhmm(S.brk[d].s)} ~ ${hhmm(S.brk[d].e)}</span><span class="sp"></span><button class="mini" data-brk="${d}">삭제</button></li>`);
+  $('#bkList').innerHTML = rows.length ? rows.join('') : '<li class="mut" style="background:none">쉬는 시간이 없어요</li>';
+}
+
 function drawApList(){
   const t = todayKey(), out = [];
   for (let i = 0; i < 7; i++) { const k = addDays(t, -i); if (k < S.start) break; const kd = kidDay(k); if (!kd.rest && kd.d) out.push({k, kd}); }
@@ -1807,6 +1843,13 @@ $('#vAdd').onclick = () => {
   S.vac.push(f <= t ? {f, t} : {f: t, t: f}); S.vac.sort((a, b) => a.f < b.f ? -1 : 1); touched(); drawVac(); toast('휴가를 넣었어요');
 };
 $('#vList').addEventListener('click', e => { const b = e.target.closest('[data-vac]'); if (!b) return; S.vac.splice(+b.dataset.vac, 1); touched(); drawVac(); });
+$('#bkAdd').onclick = () => {
+  const d = +$('#bkD').value, sm = +$('#bkS').value, em = +$('#bkE').value;
+  if (!(em > sm)) { toast('끝 시각을 시작보다 늦게 골라 주세요'); return; }
+  const had = !!S.brk[d]; S.brk[d] = {s: sm, e: em}; touched(); drawBrk();
+  toast(`${DAY[d]}요일 쉬는 시간을 ${had ? '바꿨어요' : '넣었어요'}: ${hhmm(sm)} ~ ${hhmm(em)}`);
+};
+$('#bkList').addEventListener('click', e => { const b = e.target.closest('[data-brk]'); if (!b) return; S.brk[+b.dataset.brk] = null; touched(); drawBrk(); });
 $('#eReset').onclick = e => armBtn(e.currentTarget, '한 번 더 누르면 지워요', () => { const t = todayKey(); delete S.log[t]; delete S.apv[t]; delete S.self[t]; touched(); drawApList(); toast('오늘 체크와 승인을 지웠어요'); });
 $('#bSnd').onclick = () => { S.sound = !S.sound; save(); drawSnd(); if (S.sound) sfx.done(); };
 $('#bThm').onclick = () => { const lt = !document.documentElement.classList.contains('light'); setThm(lt); toast(lt ? '밝은 화면으로 바꿨어요' : '어두운 화면으로 바꿨어요'); };
